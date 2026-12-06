@@ -160,8 +160,8 @@ class WrapCreator(TrayPublishCreator):
         them to final 'product_type' by values in 
         `self.implemented_product_types`. 
         
-        Eg. 'AYON_modelMain_abc' name produces instance of 'model' family with
-        'renderMain' product name.
+        Eg. 'AYON_modelMain_abc' name produces instance of 'model' product type
+        with 'modelMain' product name.
         """
 
     def get_icon(self):
