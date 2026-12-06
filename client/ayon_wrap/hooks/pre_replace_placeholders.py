@@ -4,7 +4,6 @@ import json
 
 from ayon_applications import PreLaunchHook, LaunchTypes
 
-from ayon_core.pipeline import AVALON_CONTAINER_ID
 from ayon_core.lib import get_version_from_path
 
 from ayon_wrap import api
@@ -21,11 +20,11 @@ class ReplacePlaceholders(PreLaunchHook):
 
     Expected placeholder format is PLACEHOLDER_VALUE_PATTERN.
     Implemented 'placeholder' in 'placeholder':
-        - asset_name - {currentAsset} or any asset_name
+        - folder_token - {currentFolder} or any folder name
         - version - {latest} or {hero} or any integer value
-        (AYON.{currentAsset}.modelMain.{latest}.abc
+        (AYON.{currentFolder}.modelMain.{latest}.abc
          AYON.characterB.modelMain.{hero}.abc
-         AYON.{currentAsset}.modelMaoin.1.abc)
+         AYON.{currentFolder}.modelMaoin.1.abc)
     """
 
     order = 25
@@ -95,7 +94,7 @@ class ReplacePlaceholders(PreLaunchHook):
 
             # keep untouched meta
             for existing_node_meta in orig_metadata:
-                if existing_node_meta["id"] != AVALON_CONTAINER_ID:
+                if existing_node_meta["id"] not in api.CONTAINER_IDS:
                     containers.append(existing_node_meta)
 
             if not containers and not orig_metadata:
@@ -136,7 +135,7 @@ class ReplacePlaceholders(PreLaunchHook):
             stored_containers (dict): id -> container metadata for resolved
                 and saved loaded container.
         Returns:
-            (str): placeholder in format `AYON.{currentAsset}.renderMain...`
+            (str): placeholder in format `AYON.{currentFolder}.renderMain...`
         """
         if not node.get("params"):
             return None
@@ -155,7 +154,7 @@ class ReplacePlaceholders(PreLaunchHook):
             node (dict): node dictionary from Wrap
             node_name (str):
             placeholder (str): placeholder in format
-                `AYON.{currentAsset}.renderMain...`
+                `AYON.{currentFolder}.renderMain...`
             workfile_path (str): abs path to workfile to store into metadata
         Returns:
             (dict): AYON container metadata
@@ -188,5 +187,5 @@ class ReplacePlaceholders(PreLaunchHook):
         """
         if file_info["value"].startswith("AYON"):
             return file_info["value"]
-        if stored_node_meta and stored_node_meta["id"] == AVALON_CONTAINER_ID:
+        if stored_node_meta and stored_node_meta["id"] in api.CONTAINER_IDS:
             return stored_node_meta["original_value"]
