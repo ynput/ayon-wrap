@@ -187,41 +187,47 @@ class WrapProductBaseCreator(HiddenTrayPublishCreator):
 
 class ModelWrapCreator(WrapProductBaseCreator):
     identifier = "wrap_model"
-    product_type = "model"
+    product_base_type = "model"
+    product_type = product_base_type
     label = "Wrap model"
     icon = "cube"
 
 
 class DataTransformWrapCreator(WrapProductBaseCreator):
     identifier = "wrap_dataTransform"
-    product_type = "dataTransform"
+    product_base_type = "dataTransform"
+    product_type = product_base_type
     label = "Wrap dataTransform"
     icon = "shuffle"
 
 
 class DataPDWrapCreator(WrapProductBaseCreator):
     identifier = "wrap_dataPD"
-    product_type = "dataPD"
+    product_base_type = "dataPD"
+    product_type = product_base_type
     label = "Wrap dataPD"
     icon = "calendar-week"
 
 
 class RenderCreator(WrapProductBaseCreator):
     identifier = "wrap_render"
-    product_type = "render"
+    product_base_type = "render"
+    product_type = product_base_type
     label = "Wrap render"
     icon = "eye"
 
 
 class ImageCreator(WrapProductBaseCreator):
     identifier = "wrap_image"
-    product_type = "image"
+    product_base_type = "image"
+    product_type = product_base_type
     label = "Wrap image"
     icon = "image"
 
 
 class WorkfileCreator(WrapProductBaseCreator):
     identifier = "wrap_workfile"
-    product_type = "workfile"
+    product_base_type = "workfile"
+    product_type = product_base_type
     label = "Wrap workfile"
     icon = "fa5.file"
