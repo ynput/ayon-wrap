@@ -6,7 +6,8 @@ import pyblish.api
 from ayon_core.pipeline import (
     register_loader_plugin_path,
     register_creator_plugin_path,
-    AVALON_CONTAINER_ID
+    AYON_CONTAINER_ID,
+    AVALON_CONTAINER_ID,
 )
 
 from ayon_core.host import (
@@ -20,6 +21,9 @@ PLUGINS_DIR = os.path.join(WRAP_HOST_DIR, "plugins")
 PUBLISH_PATH = os.path.join(PLUGINS_DIR, "publish")
 LOAD_PATH = os.path.join(PLUGINS_DIR, "load")
 CREATE_PATH = os.path.join(PLUGINS_DIR, "create")
+
+# Containers stored before AYON ids were used have the avalon id
+CONTAINER_IDS = {AYON_CONTAINER_ID, AVALON_CONTAINER_ID}
 
 
 class WrapHost(HostBase, ILoadHost):
@@ -47,7 +51,7 @@ class WrapHost(HostBase, ILoadHost):
         workfile.
 
         Returns:
-            (list of dict with schema similar to "openpype:container-2.0" -
+            (list of dict with schema similar to "ayon:container-3.0" -
              "nodeId" added to point to node in Wrap)
         """
         with open(self._workfile_path, "r") as f:
@@ -58,7 +62,7 @@ class WrapHost(HostBase, ILoadHost):
 
         containers = []
         for item in metadata:
-            if item["id"] == AVALON_CONTAINER_ID:
+            if item["id"] in CONTAINER_IDS:
                 containers.append(item)
 
         return containers
@@ -71,7 +75,7 @@ def containerise(name,
                  data=None):
     """
     Containerisation enables a tracking of version, author and origin
-    for loaded assets.
+    for loaded products.
 
     Creates dictionary payloads that gets saved into file metadata. Each
     container contains of who loaded (loader) and members (single or multiple
@@ -80,7 +84,7 @@ def containerise(name,
     Arguments:
         name (str): Name of resulting assembly
         namespace (str): Namespace under which to host container
-        context (dict): Asset information
+        context (dict): Representation context
         loader (str, optional): Name of loader used to produce this container.
         data (dict): additional data to store placeholder, nodeId and node_name
 
@@ -88,8 +92,8 @@ def containerise(name,
         container (str): Name of container assembly
     """
     data = {
-        "schema": "openpype:container-2.0",
-        "id": AVALON_CONTAINER_ID,
+        "schema": "ayon:container-3.0",
+        "id": AYON_CONTAINER_ID,
         "name": name,
         "namespace": namespace,
         "loader": str(loader),

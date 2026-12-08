@@ -1,27 +1,30 @@
 import json
 import os.path
 
-from ayon_core.pipeline import (
-    LoaderPlugin,
-    AVALON_CONTAINER_ID,
+from ayon_core.pipeline import LoaderPlugin
+from ayon_wrap.api import (
+    CONTAINER_IDS,
+    fill_placeholder,
+    get_token_and_values,
 )
-from ayon_wrap.api import fill_placeholder, get_token_and_values
 
 
 class FileLoader(LoaderPlugin):
     """Load images
 
-    Stores the imported asset in a container named after the asset.
+    Stores the imported product in a container named after the product.
     """
     label = "Load file"
 
     # TODO
-    families = ["image",
-                "plate",
-                "render",
-                "prerender",
-                "review",
-                "model"]
+    product_types = {
+        "image",
+        "plate",
+        "render",
+        "prerender",
+        "review",
+        "model",
+    }
     representations = ["*"]
 
     def load(self, context, name=None, namespace=None, data=None):
@@ -29,7 +32,7 @@ class FileLoader(LoaderPlugin):
         raise NotImplementedError
 
     def update(self, container, context):
-        """ Switch asset or change version """
+        """ Switch folder or change version """
         folder_entity = context["folder"]
         placeholder_context = {
             "project_name": context["project"]["name"],
@@ -45,7 +48,7 @@ class FileLoader(LoaderPlugin):
                                .get("AYON_NODE_METADATA", []))
             final_metadata = []
             for item in metadata:
-                if item["id"] != AVALON_CONTAINER_ID:
+                if item["id"] not in CONTAINER_IDS:
                     final_metadata.append(item)
                     continue
                 if item["nodeId"] != nodeId:
@@ -96,7 +99,7 @@ class FileLoader(LoaderPlugin):
                         .get("AYON_NODE_METADATA", []))
             final_metadata = []
             for item in metadata:
-                if item["id"] != AVALON_CONTAINER_ID:
+                if item["id"] not in CONTAINER_IDS:
                     final_metadata.append(item)
                     continue
                 if item["nodeId"] != nodeId:
