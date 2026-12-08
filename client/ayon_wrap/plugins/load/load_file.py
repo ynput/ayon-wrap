@@ -1,10 +1,7 @@
 import json
 import os.path
 
-from ayon_core.pipeline import (
-    LoaderPlugin,
-    get_current_context
-)
+from ayon_core.pipeline import LoaderPlugin
 from ayon_wrap.api import (
     CONTAINER_IDS,
     fill_placeholder,
@@ -34,9 +31,14 @@ class FileLoader(LoaderPlugin):
         # Loader currently not implemented, only SceneInventory
         raise NotImplementedError
 
-    def update(self, container, representation):
+    def update(self, container, context):
         """ Switch folder or change version """
-        context = get_current_context()
+        folder_entity = context["folder"]
+        placeholder_context = {
+            "project_name": context["project"]["name"],
+            "folder_entity": folder_entity,
+            "folder_path": folder_entity["path"],
+        }
 
         nodeId = container["nodeId"]
         with open(container["namespace"], "r") as fp:
@@ -53,11 +55,10 @@ class FileLoader(LoaderPlugin):
                     final_metadata.append(item)
                     continue
 
-                updated = self._update_placeholder_string(container,
-                                                          representation)
-                repre, filled_value = fill_placeholder(updated,
-                                                       container["namespace"],
-                                                       context)
+                updated = self._update_placeholder_string(container, context)
+                repre, filled_value = fill_placeholder(
+                    updated, container["namespace"], placeholder_context
+                )
                 item["representation"] = repre["id"]
                 item["original_value"] = updated
                 item["name"] = os.path.basename(filled_value)
@@ -72,15 +73,15 @@ class FileLoader(LoaderPlugin):
 
         self._save_metadata(container["namespace"], content, final_metadata)
 
-    def _update_placeholder_string(self, container, representation):
+    def _update_placeholder_string(self, container, context):
         orig_token_values = get_token_and_values(
             container["original_value"])
-        orig_token_values["version"] = \
-            str(representation["context"]["version"])
-        orig_token_values["asset_name"] = \
-            representation["context"]["asset"]
-        orig_token_values["ext"] = representation["context"]["ext"]
-        orig_token_values["product_name"] = representation["context"]["subset"]
+        version = context["version"]["version"]
+        orig_token_values["version"] = (
+            "{hero}" if version < 0 else str(version)
+        )
+        orig_token_values["ext"] = context["representation"]["name"]
+        orig_token_values["product_name"] = context["product"]["name"]
         updated = ".".join(list(orig_token_values.values()))
         return updated
 
@@ -115,8 +116,8 @@ class FileLoader(LoaderPlugin):
 
         self._save_metadata(container["namespace"], content, final_metadata)
 
-    def switch(self, container, representation):
-        self.update(container, representation)
+    def switch(self, container, context):
+        self.update(container, context)
 
     def _save_metadata(self, workfile_path, content, final_metadata):
         content["metadata"]["AYON_NODE_METADATA"] = final_metadata
