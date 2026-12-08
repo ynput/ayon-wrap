@@ -28,7 +28,7 @@ def main(subprocess_args):
     host = WrapHost(subprocess_args[-1])
     install_host(host)
 
-    os.environ["OPENPYPE_LOG_NO_COLORS"] = "False"
+    os.environ["AYON_LOG_NO_COLORS"] = "False"
     app = get_ayon_qt_app()
 
     host_tools.show_tool_by_name("sceneinventory")

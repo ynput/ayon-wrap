@@ -6,8 +6,9 @@ client_dir = "ayon_wrap"
 project_can_override_addon_version = True
 
 plugin_for = ["ayon_server"]
+ayon_server_version = ">=1.1.2"
 build_command = ""
 ayon_required_addons = {
-    "core": ">=0.3.0",
+    "core": ">=1.9.5",
     "applications": ">=0.2.0",
 }

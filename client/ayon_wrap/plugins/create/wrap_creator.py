@@ -4,6 +4,7 @@ import json
 
 from ayon_core.lib import (
     FileDef,
+    MaterialSymbolsIcon,
 )
 from ayon_core.pipeline import (
     CreatedInstance,
@@ -29,6 +30,7 @@ class WrapCreator(TrayPublishCreator):
     identifier = "wrap"
     product_type = None
     label = "Wrap"
+    icon = MaterialSymbolsIcon("home_repair_service")
 
     default_variant = "Main"
     extensions = ["wrap"]
@@ -160,12 +162,9 @@ class WrapCreator(TrayPublishCreator):
         them to final 'product_type' by values in 
         `self.implemented_product_types`. 
         
-        Eg. 'AYON_modelMain_abc' name produces instance of 'model' family with
-        'renderMain' product name.
+        Eg. 'AYON_modelMain_abc' name produces instance of 'model' product type
+        with 'modelMain' product name.
         """
-
-    def get_icon(self):
-        return "fa.file"
 
 
 class WrapProductBaseCreator(HiddenTrayPublishCreator):
@@ -190,7 +189,7 @@ class ModelWrapCreator(WrapProductBaseCreator):
     product_base_type = "model"
     product_type = product_base_type
     label = "Wrap model"
-    icon = "cube"
+    icon = MaterialSymbolsIcon("language")
 
 
 class DataTransformWrapCreator(WrapProductBaseCreator):
@@ -198,7 +197,7 @@ class DataTransformWrapCreator(WrapProductBaseCreator):
     product_base_type = "dataTransform"
     product_type = product_base_type
     label = "Wrap dataTransform"
-    icon = "shuffle"
+    icon = MaterialSymbolsIcon("transform")
 
 
 class DataPDWrapCreator(WrapProductBaseCreator):
@@ -206,7 +205,7 @@ class DataPDWrapCreator(WrapProductBaseCreator):
     product_base_type = "dataPD"
     product_type = product_base_type
     label = "Wrap dataPD"
-    icon = "calendar-week"
+    icon = MaterialSymbolsIcon("deployed_code")
 
 
 class RenderCreator(WrapProductBaseCreator):
@@ -214,7 +213,7 @@ class RenderCreator(WrapProductBaseCreator):
     product_base_type = "render"
     product_type = product_base_type
     label = "Wrap render"
-    icon = "eye"
+    icon = MaterialSymbolsIcon("photo_library")
 
 
 class ImageCreator(WrapProductBaseCreator):
@@ -222,7 +221,7 @@ class ImageCreator(WrapProductBaseCreator):
     product_base_type = "image"
     product_type = product_base_type
     label = "Wrap image"
-    icon = "image"
+    icon = MaterialSymbolsIcon("imagesmode")
 
 
 class WorkfileCreator(WrapProductBaseCreator):
@@ -230,4 +229,4 @@ class WorkfileCreator(WrapProductBaseCreator):
     product_base_type = "workfile"
     product_type = product_base_type
     label = "Wrap workfile"
-    icon = "fa5.file"
+    icon = MaterialSymbolsIcon("home_repair_service")
