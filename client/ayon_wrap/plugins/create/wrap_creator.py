@@ -4,6 +4,7 @@ import json
 
 from ayon_core.lib import (
     FileDef,
+    MaterialSymbolsIcon,
 )
 from ayon_core.pipeline import (
     CreatedInstance,
@@ -29,6 +30,7 @@ class WrapCreator(TrayPublishCreator):
     identifier = "wrap"
     product_type = None
     label = "Wrap"
+    icon = MaterialSymbolsIcon("home_repair_service")
 
     default_variant = "Main"
     extensions = ["wrap"]
@@ -160,12 +162,9 @@ class WrapCreator(TrayPublishCreator):
         them to final 'product_type' by values in 
         `self.implemented_product_types`. 
         
-        Eg. 'AYON_modelMain_abc' name produces instance of 'model' family with
-        'renderMain' product name.
+        Eg. 'AYON_modelMain_abc' name produces instance of 'model' product type
+        with 'modelMain' product name.
         """
-
-    def get_icon(self):
-        return "fa.file"
 
 
 class WrapProductBaseCreator(HiddenTrayPublishCreator):
@@ -189,39 +188,39 @@ class ModelWrapCreator(WrapProductBaseCreator):
     identifier = "wrap_model"
     product_type = "model"
     label = "Wrap model"
-    icon = "cube"
+    icon = MaterialSymbolsIcon("language")
 
 
 class DataTransformWrapCreator(WrapProductBaseCreator):
     identifier = "wrap_dataTransform"
     product_type = "dataTransform"
     label = "Wrap dataTransform"
-    icon = "shuffle"
+    icon = MaterialSymbolsIcon("transform")
 
 
 class DataPDWrapCreator(WrapProductBaseCreator):
     identifier = "wrap_dataPD"
     product_type = "dataPD"
     label = "Wrap dataPD"
-    icon = "calendar-week"
+    icon = MaterialSymbolsIcon("deployed_code")
 
 
 class RenderCreator(WrapProductBaseCreator):
     identifier = "wrap_render"
     product_type = "render"
     label = "Wrap render"
-    icon = "eye"
+    icon = MaterialSymbolsIcon("photo_library")
 
 
 class ImageCreator(WrapProductBaseCreator):
     identifier = "wrap_image"
     product_type = "image"
     label = "Wrap image"
-    icon = "image"
+    icon = MaterialSymbolsIcon("imagesmode")
 
 
 class WorkfileCreator(WrapProductBaseCreator):
     identifier = "wrap_workfile"
     product_type = "workfile"
     label = "Wrap workfile"
-    icon = "fa5.file"
+    icon = MaterialSymbolsIcon("home_repair_service")

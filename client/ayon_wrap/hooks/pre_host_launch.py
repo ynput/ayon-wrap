@@ -14,7 +14,7 @@ class PreLaunchHostHook(PreLaunchHook):
 
     Non python host implementation do not launch host directly but use
     python script which launch the host. For these cases it is necessary to
-    prepend python (or openpype) executable and script path before application's.
+    prepend python (or AYON launcher) executable and script path before application's.
     """
     app_groups = {"wrap"}
 
